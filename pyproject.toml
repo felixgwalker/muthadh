@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lorg"
+version = "0.2.0"
+description = "Bioinformatics tools for conservation genomics, ancient DNA, CRISPR design, and variant interpretation"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "Felix Walker", email = "felixwalker345@gmail.com" }]
+keywords = [
+  "bioinformatics",
+  "conservation genomics",
+  "ancient DNA",
+  "population genetics",
+  "CRISPR",
+  "variant interpretation",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+lorg = "lorg.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/felixwalker345/lorg"
+Source = "https://github.com/felixwalker345/lorg"
+Issues = "https://github.com/felixwalker345/lorg/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lorg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

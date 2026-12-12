@@ -1,119 +1,179 @@
 # lorg
 
-A collection of computational biology tools for genomic analysis, de-extinction research, and CRISPR engineering.
+Bioinformatics tools for conservation genomics, ancient DNA, CRISPR design, and
+variant interpretation, as one installable Python package with a single command
+line interface.
 
-*lorg* is Scottish Gaelic for "trace" or "track" — as in following the genomic trail.
+*Lorg* is Gàidhlig for a trace or a track. That is what these tools follow: the
+signal left in genomic data that is damaged, fragmentary, or drawn from a
+population small enough that every individual counts.
 
-## Tools
-
-| Tool | Description |
-|------|-------------|
-| `adaptive-diversity-scorer` | Scores adaptive genetic diversity in conservation populations by identifying Fst-outlier loci and environment–genotype associations |
-| `admixture-signal-scanner` | Scans for admixture signals and estimates per-sample ancestry proportions across a range of K values |
-| `allele-frequency-comparator` | Compares allele frequencies across gnomAD populations to identify population-specific variants and quantify differentiation |
-| `alternative-splicing-detector` | Detects differential alternative splicing events between two RNA-seq conditions using PSI quantification |
-| `ancestral-gene-content-reconstructor` | Reconstructs gene content of ancestral genomes at internal phylogenetic nodes using Dollo parsimony or a Bayesian model |
-| `ancestral-state-reconstructor` | Reconstructs ancestral nucleotide or amino acid sequences at internal phylogenetic nodes using marginal ML, parsimony, or Bayesian inference |
-| `ancient-dna-damage-classifier` | Classifies DNA damage patterns in ancient/aDNA samples using a Bayesian decay model |
-| `ancient-sample-authenticator` | Authenticates ancient DNA samples by evaluating fragment length, deamination, contamination, endogenous fraction, and coverage |
-| `annotation-consistency-checker` | Validates a GTF gene annotation for internal consistency: coordinate hierarchy, duplicate IDs, overlapping features, and strand mismatches |
-| `assembly-gap-analyser` | Analyses N-run gaps in a genome assembly, classifying their genomic context and potential functional impact |
-| `assembly-quality-assessor` | Computes N50, N90, L50, L90, GC content, gap statistics, and ambiguous base count from a genome assembly FASTA |
-| `base-edit-outcome-predictor` | Predicts per-base editing probabilities for CBE and ABE base editors using position- and context-dependent efficiency models |
-| `biosafety-risk-assessor` | Screens synthetic biology sequences against select agent, virulence factor, and toxin databases to recommend biosafety containment levels |
-| `bottleneck-detector` | Detects historical population bottleneck signatures using multiple complementary tests calibrated against coalescent simulations |
-| `cas-variant-selector` | Ranks Cas nucleases and editors for a target locus and desired editing goal |
-| `chromatin-accessibility-scorer` | Scores chromatin accessibility at genomic peak regions from ATAC-seq BAM data |
-| `cnv-significance-assessor` | Scores copy number variants by size, gene content, dosage sensitivity, and population frequency |
-| `codon-optimisation-engine` | Optimises protein-coding DNA sequences for expression in a target host using the host codon usage table |
-| `coexpression-module-finder` | Identifies coexpression modules from RNA-seq data using WGCNA, clique-based clustering, or k-means |
-| `compound-heterozygosity-detector` | Detects compound heterozygous variant pairs in the same gene from phased genotypes or trio data |
-| `conservation-priority-ranker` | Ranks populations by conservation urgency using a composite genomic priority score |
-| `conserved-synteny-detector` | Detects conserved synteny blocks between two genomes by chaining ortholog anchor pairs |
-| `constraint-region-detector` | Detects whether variants fall in genomically constrained regions using gnomAD constraint metrics |
-| `contamination-estimator` | Estimates modern human contamination in ancient DNA BAM files using mitochondrial consensus deviation and ANGSD-based approaches |
-| `contig-scaffolding-helper` | Orders and orients assembly contigs into scaffolds using paired-end links, Hi-C contacts, or reference-guided scaffolding |
-| `crispr-array-designer` | Assembles multi-spacer CRISPR arrays for Cas12a, Cas9, or Cas12b from a list of target sequences |
-| `crispr-base-editor-window-visualiser` | Visualises editing windows for base editors across target sequences |
-| `crispr-delivery-strategy-selector` | Ranks CRISPR delivery modalities for a given cell type, payload, and experimental context |
-| `crispr-knockin-designer` | Designs sgRNA and HDR donor template for CRISPR-mediated precise knock-in |
-| `crispr-knockout-designer` | Designs sgRNAs for gene knockout, targeting early coding exons with Doench 2016-style on-target scoring |
-| `cross-species-liftover-assistant` | Maps genomic BED intervals from a source species to a target species using a UCSC chain file |
-| `demographic-history-inferencer` | Infers demographic history by fitting parametric models to the site frequency spectrum |
-| `dna-fragmentation-profiler` | Profiles DNA fragmentation length distribution and post-mortem deamination damage patterns in ancient DNA BAM files |
-| `edit-outcome-simulator` | Simulates CRISPR indel outcome distributions at a target site using an inDelphi-style approach |
-| `effective-population-size-estimator` | Estimates effective population size from SNP data using Watterson's estimator, LD-based Ne, or a PSMC-style temporal profile |
-| `enhancer-conservation-analyser` | Analyses evolutionary conservation of enhancer elements using phastCons/PhyloP scores and multiple alignment coverage |
-| `enhancer-target-linker` | Links enhancer elements to candidate target genes using the ABC model, expression correlation, or distance scoring |
-| `erv-risk-mapper` | Maps endogenous retroviral element risk in genomic contexts |
-| `expression-divergence-scorer` | Scores expression divergence between orthologous gene pairs across two species |
-| `founder-effect-estimator` | Estimates the strength and timing of a founder effect by comparing nucleotide diversity and haplotype block length between populations |
-| `gene-circuit-stability-estimator` | Estimates dynamic stability and robustness of a synthetic gene circuit by simulating ODE dynamics |
-| `gene-essentiality-predictor` | Predicts gene essentiality by aggregating DepMap CRISPR fitness scores, RNAi dependency data, and gnomAD constraint metrics |
-| `gene-family-expansion-detector` | Detects gene families that have expanded significantly on specific lineages using a birth-death model |
-| `gene-loss-detector` | Detects gene losses on specific lineages by identifying genes absent or pseudogenised relative to outgroups |
-| `gene-model-validator` | Validates gene models in a GTF annotation against a reference genome FASTA, checking start/stop codons and splice sites |
-| `gene-regulatory-network-builder` | Infers gene regulatory network edges between transcription factors and target genes from expression data |
-| `genetic-rescue-candidate-selector` | Ranks donor populations for genetic rescue by balancing heterozygosity gain, kinship distance, and outbreeding depression risk |
-| `genetic-rescue-viability-estimator` | Estimates viability outcomes for genetic rescue interventions |
-| `genome-completeness-estimator` | Estimates genome assembly completeness by searching BUSCO conserved gene benchmarks against a lineage-specific database |
-| `genome-edit-feasibility-scorer` | Scores the overall feasibility of a genome editing project from a composite of locus and context factors |
-| `genome-rearrangement-mapper` | Maps chromosomal rearrangements (inversions, translocations, fusions, fissions) between two genomes from synteny block coordinates |
-| `genomic-diversity-index` | Computes θW, θπ, Tajima's D, Ho, He, and Fis in sliding windows across the genome |
-| `guide-rna-gc-optimiser` | Scores and ranks guide RNAs by GC content features for efficient Cas9-mediated editing |
-| `guide-rna-off-target-scorer` | Scores gRNA off-target risk profiles |
-| `guide-rna-secondary-structure-analyser` | Analyses secondary structure of sgRNA spacer+scaffold sequences to flag guides with poor accessibility |
-| `guide-rna-specificity-ranker` | Ranks sgRNAs by predicted genome-wide specificity using CFD scoring against enumerated off-target sites |
-| `hdr-template-designer` | Designs HDR repair templates for precise genome edits |
-| `hgt-risk-assessor` | Assesses horizontal gene transfer risk from genomic signals |
-| `inbreeding-risk-forecaster` | Forecasts inbreeding risk by estimating current inbreeding from ROH, inferring Ne, and projecting future accumulation |
-| `introgression-detector` | Detects gene flow between populations using Patterson's D-statistic and f4-ratio in a four-population ABBA-BABA framework |
-| `kinship-coefficient-calculator` | Calculates pairwise kinship coefficients for all samples in a multi-sample VCF and classifies relationships by degree |
-| `large-insert-tolerance-predictor` | Predicts tolerance for large genomic insertions |
-| `lineage-divergence-dater` | Dates lineage divergence events using a molecular clock, Bayesian dated-tips approach, or pairwise genetic distance |
-| `lineage-specific-gene-finder` | Identifies orphan genes in a query species with no detectable homolog in outgroup proteomes |
-| `metabolic-pathway-balancer` | Balances a heterologous metabolic pathway for optimal flux distribution using FBA |
-| `microhomology-repair-predictor` | Predicts MMEJ deletion products from microhomology sequences flanking a double-strand break |
-| `missense-impact-scorer` | Scores the functional impact of missense variants using conservation, substitution cost, and physicochemical property changes |
-| `molecular-clock-estimator` | Estimates molecular clock rate and compares strict vs. relaxed clock models using Bayesian MCMC with calibration points |
-| `multiplex-edit-planner` | Plans and validates a multiplex CRISPR editing strategy across multiple simultaneous targets |
-| `off-target-cluster-detector` | Detects genomic hotspots of CRISPR off-target activity using sliding-window density and clustering |
-| `ortholog-mapper` | Maps orthologous genes between a query and target species using reciprocal best BLAST hits or OMA |
-| `palaeogenomic-coverage-assessor` | Assesses genome-wide coverage statistics for ancient DNA BAMs: mapping rate, depth, breadth, and duplication rate |
-| `pam-flexibility-predictor` | Scores PAM site availability for a panel of Cas variants at a target locus |
-| `paralog-cluster-builder` | Builds clusters of paralogous genes from a single-species proteome using all-vs-self BLAST and MCL |
-| `peg-rna-optimiser` | Grid-searches PBS and RT template length combinations to find Pareto-optimal pegRNA designs |
-| `phylogenetic-distance-estimator` | Estimates phylogenetic distance between species or sequences |
-| `population-differentiation-scorer` | Scores population differentiation using Weir-Cockerham Fst, Gst, and Jost's D across all population pairs |
-| `population-viability-genomics-estimator` | Estimates population viability by integrating inbreeding, Ne, genetic load, and adaptive diversity to project extinction probability |
-| `positive-selection-signal-detector` | Detects positive selection signals in genomic data |
-| `post-mortem-damage-simulator` | Simulates post-mortem damage in ancient DNA reads using the Briggs model for deamination and fragment length distributions |
-| `prime-edit-design-assistant` | Designs pegRNAs for prime editing from a target locus sequence and desired edit specification |
-| `prime-edit-efficiency-predictor` | Predicts the editing efficiency of pegRNA designs using DeepPrime-style sequence features |
-| `promoter-strength-estimator` | Estimates promoter strength from sequence features and optional H3K4me3 ChIP-seq signal |
-| `promoter-variant-scorer` | Scores variants in promoter regions for transcription factor binding site disruption using position weight matrices |
-| `proxy-species-edit-burden-calculator` | Calculates edit burden when using proxy species for de-extinction |
-| `rare-variant-prioritiser` | Prioritises rare variants by combining allele frequency, CADD score, gene constraint, and phenotype matching |
-| `regulatory-element-conservation-scorer` | Scores conservation of regulatory elements across species |
-| `regulatory-rewiring-analyser` | Analyses regulatory rewiring between two species by classifying enhancers and promoters as gained, lost, conserved, or relocated |
-| `repair-pathway-bias-estimator` | Estimates NHEJ, MMEJ, and HDR repair pathway probabilities at a CRISPR cut site |
-| `repeat-element-classifier` | Classifies repeat elements in a genome assembly by parsing RepeatMasker output |
-| `roh-interpreter` | Interprets runs of homozygosity for inbreeding and population analysis |
-| `safe-harbour-integration-finder` | Identifies genomic safe harbour sites for stable transgene integration |
-| `selection-sweep-detector` | Detects positive selection sweeps using iHS, XP-EHH, CLR, and Tajima's D in sliding windows |
-| `splice-impact-predictor` | Predicts the impact of variants on splicing by scoring donor and acceptor sites against position weight matrices |
-| `structural-variant-prioritiser` | Prioritises structural variants by breakpoint gene impact, ClinGen dosage sensitivity, and overlap with known pathogenic SVs |
-| `synonymous-variant-scorer` | Scores synonymous variants for functional impact |
-| `synthetic-promoter-designer` | Designs synthetic promoter sequences by assembling core promoter elements and TFBS arrays |
-| `synteny-block-visualiser` | Visualises synteny blocks between genomes |
-| `transcription-factor-site-scanner` | Scans FASTA sequences against a JASPAR/MEME PWM database for transcription factor binding sites |
-| `utr-variant-analyser` | Analyses variants in 5' and 3' UTR regions for uORF creation/disruption and polyadenylation signal disruptions |
-| `variant-pathogenicity-aggregator` | Aggregates evidence from ClinVar and in silico predictors into ACMG/AMP criteria and a five-tier pathogenicity classification |
-
-## Requirements
-
-Each tool has its own `requirements.txt`. Python 3.9+ recommended.
+## Install
 
 ```bash
-pip install -r <tool-name>/requirements.txt
+pip install lorg
 ```
+
+From a clone, for development:
+
+```bash
+pip install -e ".[dev]"
+pytest
+```
+
+Python 3.11 or newer. The only runtime dependencies are numpy and pandas.
+
+## Use it from the command line
+
+```bash
+lorg --help                      # every tool, grouped
+lorg find-guides --fasta locus.fasta --cas SpCas9
+lorg diversity --vcf population.vcf --sites 2000000
+lorg damage-profile --alignments aligned_reads.tsv
+```
+
+Each tool writes JSON to standard output, so results pipe into `jq` or straight
+into a dataframe. Tools whose result is a table also take `--format tsv`.
+
+```bash
+lorg fst --vcf population.vcf --populations samples.tsv | jq .fst
+lorg find-guides --fasta locus.fasta --format tsv > guides.tsv
+```
+
+## Use it from Python
+
+A worked example: find a guide, check it, and see what microhomology-mediated
+repair would do at its cut site.
+
+```python
+import lorg
+
+locus = lorg.read_fasta("locus.fasta")["chr1"]
+
+guides = lorg.find_guides(locus, cas="SpCas9")
+best = max(guides, key=lambda g: lorg.find_off_targets(g.spacer, locus)["specificity_score"])
+print(best.spacer, best.cut_site, lorg.screen_guide(best.spacer)["warnings"])
+
+repair = lorg.microhomology_deletions(locus, best.cut_site)
+print(f"{repair['out_of_frame_percent']:.0f} per cent of the predicted deletions are out of frame")
+```
+
+And one on the ancient DNA side, which also shows how the estimators are
+tested: simulate reads with known damage, then measure it back.
+
+```python
+import lorg
+
+reads, lengths = lorg.simulate_damage(reference, deamination_rate=0.30, decay_lambda=0.25)
+profile = lorg.damage_profile(reads)
+fit = lorg.fit_damage_decay(profile.five_prime_ct)
+
+print(profile.five_prime_ct[0], fit["lambda"])
+print(lorg.authenticity_score(
+    five_prime_ct=profile.five_prime_ct[0],
+    decay_lambda=fit["lambda"],
+    median_fragment_length=lorg.fragment_statistics(lengths)["median"],
+    contamination=0.01,
+))
+```
+
+## The tools
+
+### Conservation genomics
+
+| Tool | What it does |
+| --- | --- |
+| `diversity` | Nucleotide diversity, Watterson's theta, Tajima's D, and F_IS from allele dosages |
+| `fst` | Population differentiation, Weir and Cockerham (1984) or Hudson's estimator |
+| `kinship` | Pairwise kinship with the KING-robust estimator, with relationship calls |
+| `roh` | Sliding-window runs of homozygosity, and F_ROH per sample |
+| `ne-ld` | Effective population size from linkage disequilibrium, corrected for sample size |
+| `hwe` | Exact test of Hardy-Weinberg proportions |
+
+### Ancient DNA
+
+| Tool | What it does |
+| --- | --- |
+| `damage-profile` | Per-position C to T and G to A rates at read ends, against the background mismatch rate |
+| `damage-decay` | Fits a geometric decay to a damage profile, giving d0 and lambda |
+| `fragment-stats` | Fragment length distribution and the exponential decay rate of its tail |
+| `contamination` | Contamination from non-consensus read fractions, with a Wilson interval |
+| `authenticate` | Scores a library against ancient DNA expectations, components shown |
+| `simulate-damage` | Simulates fragmented, deaminated reads with known parameters |
+
+### CRISPR
+
+| Tool | What it does |
+| --- | --- |
+| `cas-variants` | Lists the nucleases, their PAMs, and their spacer lengths |
+| `find-guides` | Guide target sites on both strands, with cut sites and GC |
+| `screen-guide` | Composition checks on a spacer, with the reason for each flag |
+| `off-targets` | Exhaustive off-target scan with MIT per-site and aggregate scoring |
+| `microhomology` | Microhomology-mediated deletion patterns and the out-of-frame share |
+| `hdr-template` | Homology-directed repair donors for an insertion, deletion, or replacement |
+| `base-edit-window` | Editable and bystander bases for a base editor |
+
+### Variant interpretation
+
+| Tool | What it does |
+| --- | --- |
+| `consequence` | Coding consequence of a variant, with c. and p. notation |
+| `missense-cost` | Grantham distance, hydropathy, charge, and volume change |
+| `splice-delta` | Change in splice-site strength against a position weight matrix |
+| `synonymous-context` | Codon usage and GC context of a silent variant |
+
+### Sequence and assembly
+
+| Tool | What it does |
+| --- | --- |
+| `gc`, `gc-windows`, `gc-skew` | GC content, in whole or in windows, and strand asymmetry |
+| `revcomp`, `translate` | Reverse complement, and translation |
+| `orfs` | Open reading frames on both strands, longest first |
+| `codon-usage` | Codon counts and relative adaptiveness |
+| `optimise-codons` | Recodes a CDS for a host's codon usage, with motifs to avoid |
+| `assembly-stats` | N50, N90, L50, L90, GC, and gap statistics |
+| `gaps` | Locates runs of N |
+
+## What these tools are and are not
+
+Every estimator names its source in its docstring, and the formula is in the
+code rather than behind a stored matrix wherever that was possible: Grantham
+distances are computed from the published composition, polarity, and volume
+values, and the MIT off-target score from the published position weights.
+
+Three of the outputs are rubrics rather than fitted models, and say so in
+their docstrings: the ancient DNA authenticity score, the microhomology
+pattern weight, and the composite missense cost. They are for triage and for
+ranking sites against each other. They are not trained classifiers, and
+nothing here predicts pathogenicity.
+
+Two further limits worth knowing before you rely on a number. The off-target
+scan is exhaustive over the sequence you pass it, which suits a plasmid, a
+gene, or a bacterial genome, and is not a substitute for an indexed search of
+a large eukaryotic genome. The LD estimate of Ne assumes the variants you give
+it are effectively unlinked; linked pairs inflate r squared and so deflate Ne.
+
+## Tests
+
+```bash
+pytest
+```
+
+The suite checks estimators against values that can be worked out
+independently: Grantham distances against the published table, F_ST of 1 for a
+fixed difference between populations, kinship of 0.5 for a duplicated sample
+and 0.25 for a parent and child from simulated transmission, Hardy-Weinberg
+p-values against a hand calculation, N50 from a four-contig assembly, and
+damage parameters recovered from reads simulated with known deamination.
+
+## Version 0.2.0
+
+This release replaces the earlier layout of one directory per tool, which held
+101 separate scripts with no package, no shared interface, and no tests. That
+scaffold is still in the history at commit `7415ac8` if any of it is wanted
+back. What is here instead is one importable package, one CLI, and a test for
+every tool.
+
+## Licence
+
+MIT. See `LICENSE`.
